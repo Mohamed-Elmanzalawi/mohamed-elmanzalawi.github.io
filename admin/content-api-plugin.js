@@ -21,6 +21,7 @@ const ALLOWED_FILES = new Set([
   "home-intro.json",
   "upcoming-event.json",
   "news.json",
+  "courses.json",
   "skill-groups.json",
   "skill-steps.json",
 ]);
