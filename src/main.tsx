@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { getRouter } from "./router";
+import { startUpdateCheck } from "./lib/update-check";
 
 import "./styles.css";
 
@@ -19,3 +20,5 @@ ReactDOM.createRoot(rootElement).render(
     <RouterProvider router={router} />
   </StrictMode>,
 );
+
+startUpdateCheck();
