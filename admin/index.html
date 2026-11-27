@@ -2000,6 +2000,19 @@ function buildImportBox(key) {
   return box;
 }
 
+const BLANK_UPCOMING_EVENT = {
+  visible: false,
+  type: "",
+  title: "",
+  event: "",
+  city: "",
+  country: "",
+  location: "",
+  date: "",
+  link: undefined,
+  expiresAt: "",
+};
+
 function renderSingletonForm(main, key, config) {
   const hasImportSource =
     (state.data.presentations && state.data.presentations.length > 0) ||
@@ -2014,7 +2027,7 @@ function renderSingletonForm(main, key, config) {
   // blank — the old event is no longer relevant, and this avoids having to
   // manually clear every field before typing in the next one
   if (key === "upcoming-event" && entry.expiresAt && entry.expiresAt < todayISO()) {
-    entry = { visible: false, type: "", title: "", event: "", city: "", country: "", location: "", date: "", link: undefined, expiresAt: "" };
+    entry = { ...BLANK_UPCOMING_EVENT };
   }
 
   const { form, fieldRefs } = buildFieldsForm(config, entry);
@@ -2038,6 +2051,21 @@ function renderSingletonForm(main, key, config) {
     showToast("Updated — click “Save all changes” to write it to disk.");
   });
   actions.append(saveBtn);
+
+  if (key === "upcoming-event") {
+    const clearBtn = document.createElement("button");
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", () => {
+      if (!confirm("Clear every field of the upcoming event? The banner will be hidden until you fill it in again.")) return;
+      state.data[key] = { ...BLANK_UPCOMING_EVENT };
+      state.dirty[key] = true;
+      renderTabs();
+      renderMain();
+      showToast("Cleared — click “Save all changes” to write it to disk.");
+    });
+    actions.append(clearBtn);
+  }
+
   form.appendChild(actions);
   main.appendChild(form);
 }
