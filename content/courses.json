@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Learning Nextflow",
+    "summary": "A hands-on course that takes you from zero Nextflow to writing, running, debugging and maintaining real bioinformatics pipelines, including nf-core ones, on your laptop and on a SLURM cluster. Built on EMBL-EBI's Introduction to Nextflow and Nextflow Training, checked against the official Nextflow documentation.",
+    "levels": [
+      "Level 1 · Beginner (~25 h)",
+      "Level 2 · Intermediate (~32 h)",
+      "Level 3 · Advanced (~35 h)"
+    ],
+    "topics": [
+      "DSL2 scripts",
+      "Modular workflows",
+      "SLURM",
+      "Docker, Conda & Apptainer",
+      "Debugging & optimization",
+      "nf-core pipelines"
+    ],
+    "links": [
+      {
+        "label": "Open course",
+        "url": "https://mohamed-elmanzalawi.github.io/nextflow-course/"
+      },
+      {
+        "label": "Start lesson 1",
+        "url": "https://mohamed-elmanzalawi.github.io/nextflow-course/level1/module01/lesson01/"
+      }
+    ]
+  }
+]

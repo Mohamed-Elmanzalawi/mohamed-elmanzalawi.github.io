@@ -15,6 +15,7 @@ import upcomingEventData from "../../content/upcoming-event.json";
 import newsData from "../../content/news.json";
 import skillGroupsData from "../../content/skill-groups.json";
 import skillStepsData from "../../content/skill-steps.json";
+import coursesData from "../../content/courses.json";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/mohamed-elmanzalawi/";
 export const GITHUB_URL = "https://github.com/Mohamed-Elmanzalawi";
@@ -57,6 +58,16 @@ export type Publication = {
 };
 
 export const publications: Publication[] = publicationsData;
+
+export type Course = {
+  title: string;
+  summary: string;
+  levels: string[];
+  topics: string[];
+  links: { label: string; url: string }[];
+};
+
+export const courses: Course[] = coursesData;
 
 export type Presentation = {
   // a single talk can be both an oral presentation and a poster
