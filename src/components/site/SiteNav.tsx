@@ -11,6 +11,7 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/publications", label: "Publications" },
   { to: "/presentations", label: "Presentations" },
+  { to: "/courses", label: "Courses" },
   { to: "/skills", label: "Skills" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -30,7 +31,7 @@ export function SiteNav() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -60,7 +61,7 @@ export function SiteNav() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -71,7 +72,7 @@ export function SiteNav() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col px-5 py-2 sm:px-8">
             {links.map((l) => (
               <Link
