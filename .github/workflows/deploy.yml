@@ -34,6 +34,11 @@ jobs:
         env:
           VITE_WEB3FORMS_ACCESS_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
 
+      # The link preview card (og-image.jpg) is drawn from the homepage text in
+      # content/home-intro.json and public/profile.png, so it never goes stale
+      - name: Render link preview card
+        run: python3 scripts/social/render-og-image.py dist/og-image.jpg
+
       - name: Add SPA fallback for deep links
         run: cp dist/index.html dist/404.html
 

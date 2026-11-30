@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Template for the link preview card (og-image.jpg).
+     Don't open this directly — render-og-image.py fills in the {{…}} values
+     from content/home-intro.json and public/profile.png, then screenshots it.
+     The deploy workflow does this automatically on every push. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=block" />
+<style>
+  :root {
+    --background: oklch(0.99 0.003 240);
+    --foreground: oklch(0.24 0.03 250);
+    --muted-foreground: oklch(0.53 0.025 250);
+    --primary: oklch(0.42 0.11 245);
+    --teal: oklch(0.62 0.1 195);
+    --grid: oklch(0.9 0.012 240);
+    --border: oklch(0.9 0.012 240);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "IBM Plex Sans", sans-serif;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 75% at 75% 30%, black, transparent 80%);
+  }
+  .glow {
+    position: absolute; inset: 0;
+    background: linear-gradient(140deg, color-mix(in oklab, var(--teal) 14%, transparent), transparent 50%);
+  }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+         background: linear-gradient(to bottom, var(--primary), var(--teal)); }
+  .wrap {
+    position: relative; height: 100%;
+    display: flex; align-items: center; gap: 64px;
+    padding: 0 88px 0 100px;
+  }
+  .text { flex: 1; min-width: 0; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal);
+    white-space: nowrap; overflow: hidden;
+  }
+  h1 {
+    margin-top: 22px;
+    font-family: "Space Grotesk", sans-serif; font-weight: 700;
+    font-size: 76px; line-height: 1.02; letter-spacing: -0.03em;
+  }
+  .tagline { margin-top: 26px; font-size: 30px; line-height: 1.35; color: var(--muted-foreground); max-width: 620px; text-wrap: balance; }
+  .url {
+    margin-top: 40px; display: inline-flex; align-items: center; gap: 12px;
+    font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--primary);
+  }
+  .url::before { content: ""; width: 34px; height: 3px; background: var(--teal); border-radius: 2px; }
+  .photo {
+    width: 340px; height: 340px; flex-shrink: 0; border-radius: 50%;
+    object-fit: cover; border: 1px solid var(--border);
+    box-shadow: 0 0 0 12px color-mix(in oklab, var(--teal) 12%, transparent),
+                0 24px 60px -24px oklch(0.24 0.03 250 / 0.35);
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="bar"></div>
+  <div class="wrap">
+    <div class="text">
+      <p class="eyebrow">{{EYEBROW}}</p>
+      <h1>Mohamed<br />Elmanzalawi</h1>
+      <p class="tagline">{{TAGLINE}}</p>
+      <p class="url">mohamed-elmanzalawi.github.io</p>
+    </div>
+    <img class="photo" src="{{PHOTO}}" alt="" />
+  </div>
+  <script>
+    // shrink the eyebrow line until it fits on one line (longer affiliations)
+    document.fonts.ready.then(() => {
+      const el = document.querySelector(".eyebrow");
+      let size = 20;
+      while (el.scrollWidth > el.clientWidth && size > 13) {
+        size -= 0.5;
+        el.style.fontSize = size + "px";
+      }
+    });
+  </script>
+</body>
+</html>

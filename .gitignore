@@ -31,3 +31,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local preview of the link preview card (the real one is built on deploy)
+og-image-preview.jpg
