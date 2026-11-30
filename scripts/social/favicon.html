@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Source for the tab icon (public/favicon.ico, favicon-32.png, apple-touch-icon.png).
+     Render a 512x512 PNG from the repo root with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=512,512 --virtual-time-budget=4000 --default-background-color=00000000 \
+       --screenshot=icon-512.png "file://$PWD/scripts/social/favicon.html"
+     then downscale it to 180/48/32/16 px (e.g. with Python Pillow). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=block" />
+<style>
+  * { margin: 0; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: transparent; }
+  .icon {
+    width: 512px; height: 512px; border-radius: 112px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(140deg, oklch(0.42 0.11 245), oklch(0.62 0.1 195));
+    color: oklch(0.99 0.003 240);
+    font-family: "Space Grotesk", sans-serif; font-weight: 700;
+    font-size: 268px; letter-spacing: -0.06em; line-height: 1;
+  }
+  .icon span { transform: translate(-6px, 0); }
+</style>
+</head>
+<body><div class="icon"><span>ME</span></div></body>
+</html>
