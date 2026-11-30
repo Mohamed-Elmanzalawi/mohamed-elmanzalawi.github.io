@@ -62,9 +62,13 @@
         ]
       }
     </script>
+
+    <!-- Apply the theme before first paint: a saved choice wins, otherwise
+         follow the device's light/dark setting -->
     <script>
       try {
-        if (localStorage.getItem("theme") === "dark") {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }
       } catch (e) {}
