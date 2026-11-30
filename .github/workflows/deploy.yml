@@ -42,6 +42,16 @@ jobs:
       - name: Add SPA fallback for deep links
         run: cp dist/index.html dist/404.html
 
+      # Give each page its own copy of index.html so /about/ etc. answer with
+      # HTTP 200 instead of the 404 fallback (Google drops pages that 404).
+      # Keep this list in sync with src/routes and public/sitemap.xml.
+      - name: Serve each page with a 200 status
+        run: |
+          for route in about projects publications presentations skills courses contact; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
