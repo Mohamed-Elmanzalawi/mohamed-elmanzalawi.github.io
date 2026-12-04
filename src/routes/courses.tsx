@@ -5,7 +5,7 @@ import { courses } from "@/lib/site-data";
 
 const title = "Courses — Mohamed Elmanzalawi";
 const description =
-  "Open, self-paced bioinformatics courses designed by Mohamed Elmanzalawi, including Learning Nextflow.";
+  "Open, self-paced courses designed by Mohamed Elmanzalawi, from bioinformatics pipelines with Learning Nextflow to Japanese with Nihongo Path.";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -26,7 +26,8 @@ function Courses() {
         <p className="eyebrow">Teaching</p>
         <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Courses</h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Open, self-paced courses I've designed for learning bioinformatics tools hands-on.
+          Open, self-paced courses I've designed for learning hands-on, from bioinformatics
+          tools to languages.
         </p>
       </Reveal>
 
