@@ -1,5 +1,31 @@
 [
   {
+    "title": "Nihongo Path: Learning Japanese",
+    "summary": "A free, animated practice course that follows the lesson order of Genki I (3rd ed.): kana charts with stroke-order animation, vocabulary flashcards with Japanese audio, colour-coded grammar, quizzes and mini-games. Available in English and Arabic, and made as an unofficial companion for people who own the book.",
+    "levels": [
+      "Lessons 0–3 · available now",
+      "Lessons 4–12 · coming soon"
+    ],
+    "topics": [
+      "Hiragana & katakana",
+      "Stroke order",
+      "Vocabulary & audio",
+      "Grammar & particles",
+      "Quizzes & mini-games",
+      "English & Arabic"
+    ],
+    "links": [
+      {
+        "label": "Open course",
+        "url": "https://mohamed-elmanzalawi.github.io/japanese_course/"
+      },
+      {
+        "label": "Start with kana",
+        "url": "https://mohamed-elmanzalawi.github.io/japanese_course/#/kana"
+      }
+    ]
+  },
+  {
     "title": "Learning Nextflow",
     "summary": "A hands-on course that takes you from zero Nextflow to writing, running, debugging and maintaining real bioinformatics pipelines, including nf-core ones, on your laptop and on a SLURM cluster. Built on EMBL-EBI's Introduction to Nextflow and Nextflow Training, checked against the official Nextflow documentation.",
     "levels": [
